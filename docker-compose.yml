@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - PORT = ${PORT}
+    ports:
+      - '3000:3000'
+    env_file:
+      - ./env/.env
+    volumes:
+      - ./:/usr/src/api
+      - ignore:/usr/src/api/node_modules/
+
+  db:
+    image: mongo
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=dione
+      - MONGO_INITDB_ROOT_PASSWORD=dione
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data/db
+    ports:
+      - '27017:27017'
+  mongo-express:
+    image: mongo-express
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: dione
+      ME_CONFIG_MONGODB_ADMINPASSWORD: dione
+      ME_CONFIG_MONGODB_URL: mongodb://dione:dione@db:27017/
+      ME_CONFIG_BASICAUTH: false
+
+volumes:
+  ignore:

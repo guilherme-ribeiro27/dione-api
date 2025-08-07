@@ -1,0 +1,30 @@
+{
+    "env": {
+        "browser": true,
+        "es2021": true
+    },
+    "extends": [
+        "plugin:@typescript-eslint/recommended",
+        "plugin:json/recommended"
+    ],
+    "plugins": [
+      "@typescript-eslint",
+      "json"
+    ],  
+    "overrides": [],
+    "parserOptions": {
+      "parser": {
+        "ts": "@typescript-eslint/parser"
+      },
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "rules": {
+        "@typescript-eslint/no-non-null-assertion": "off",
+        "@typescript-eslint/no-explicit-any": "off", // TODO: Consider enable this
+        "@typescript-eslint/no-unused-vars": "off", // TODO: enable this
+        "no-empty": ["error", { "allowEmptyCatch": true }], 
+        "indent": ["error", 2],
+        "brace-style": ["error", "stroustrup"]
+    }
+}
